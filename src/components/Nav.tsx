@@ -11,16 +11,10 @@ export default function Nav() {
         </Link>
         <div className="flex gap-6 text-sm">
           <Link
-            href="/"
-            className="font-medium transition-opacity text-white opacity-70 hover:opacity-100"
-          >
-            Tournaments
-          </Link>
-          <Link
             href="/our-tournaments"
             className="font-medium transition-opacity text-white opacity-70 hover:opacity-100"
           >
-            Our Tournaments
+            Past Tournaments
           </Link>
           <Link
             href="/rankings"
