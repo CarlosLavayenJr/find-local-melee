@@ -17,6 +17,12 @@ export default function Nav() {
             Tournaments
           </Link>
           <Link
+            href="/our-tournaments"
+            className="font-medium transition-opacity text-white opacity-70 hover:opacity-100"
+          >
+            Our Tournaments
+          </Link>
+          <Link
             href="/rankings"
             className="font-medium transition-opacity text-white opacity-70 hover:opacity-100"
           >
