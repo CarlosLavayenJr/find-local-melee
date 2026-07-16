@@ -27,9 +27,10 @@ export const playerPhotos: Record<string, PlayerPhoto> = {
     creditHref: 'https://commons.wikimedia.org/wiki/File:Mew2King_at_Frostbite_2020_(cropped).jpg',
   },
   gahtzu: {
-    src: '/history/gahtzu.jpg',
-    credit: 'Jeff Mahieu, CC BY-ND 2.0',
-    creditHref: 'https://liquipedia.net/commons/File:Gahtzu_TBH6.jpg',
+    src: '/history/players/gahtzu-ssbmrank25.png',
+    pos: '100% 20%',
+    credit: 'Ben McDowell, with permission',
+    creditHref: 'https://blog.start.gg/ssbmrank-2025-71-80-f577bbcba102',
   },
   wizzrobe: {
     src: '/history/players/wizzrobe.jpeg',
