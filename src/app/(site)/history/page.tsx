@@ -35,7 +35,7 @@ const eras: Era[] = [
     image: {
       src: '/history/gamecube.jpg',
       alt: 'Nintendo GameCube console with controller',
-      credit: 'Photo: Evan-Amos, public domain',
+      credit: 'Photo: Evan-Amos',
       creditHref: 'https://commons.wikimedia.org/wiki/File:GameCube-Set.jpg',
     },
     links: [
