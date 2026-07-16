@@ -22,6 +22,12 @@ export default function Nav() {
           >
             Power Rankings
           </Link>
+          <Link
+            href="/history"
+            className="font-medium transition-opacity text-white opacity-70 hover:opacity-100"
+          >
+            History
+          </Link>
         </div>
       </div>
     </nav>
