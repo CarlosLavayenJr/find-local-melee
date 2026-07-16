@@ -31,9 +31,11 @@ cflmelee.com with credit" DM turns a phone yes into a written record.
 - `../art/*.png` — painted portraits (Captain G, Franco, Brokenyew, Profanity,
   Slowpez, Yeti, Cappuccino) cropped from CFL Melee's own 2025 Season 2 PR graphic
 
-## Still pending — do NOT deploy
-- `panda-evanjphoto.png` (Panda alt) — @EvanJPhoto on Instagram — not yet asked
-- `gahtzu-ssbmrank25.png` (Gahtzu alt) — Ben McDowell (@ben__mcdowell) — optional
+## Cleared by Carlos July 16, 2026 — available as alternates
+- `../panda-evanjphoto.png` — Panda — @EvanJPhoto (the MPGR 2019 shot)
+- `../gahtzu-ssbmrank25.png` — Gahtzu — Ben McDowell (@ben__mcdowell)
+
+Nothing pending — every staged photo is cleared.
 
 ## Still no photo found anywhere
 Captain G, Lad — community photos are the only path. (Komodo's SSBMRank 2024
