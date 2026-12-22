@@ -10,7 +10,7 @@ export default function TournamentCard({ tournament }: Props) {
 
   return (
     <a
-      href={`https://start.gg/${tournament.slug}`}
+      href={tournament.url}
       target="_blank"
       rel="noopener noreferrer"
       className="flex flex-col rounded-xl overflow-hidden transition-colors duration-150 group"
@@ -38,7 +38,7 @@ export default function TournamentCard({ tournament }: Props) {
         {location && (
           <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{location}</p>
         )}
-        <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{formatDate(tournament.startAt)}</p>
+        <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{formatDate(tournament.startAt)} · {tournament.source}</p>
         {tournament.numAttendees != null && tournament.numAttendees > 0 && (
           <p className="text-xs font-semibold mt-auto pt-1" style={{ color: 'var(--accent)' }}>
             {tournament.numAttendees} entrant{tournament.numAttendees !== 1 ? 's' : ''}

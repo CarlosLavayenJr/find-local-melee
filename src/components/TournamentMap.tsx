@@ -20,6 +20,10 @@ const POPUP_STYLES = `
   }
 `
 
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+}
+
 export default function TournamentMap({ tournaments, center }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<L.Map | null>(null)
@@ -34,10 +38,9 @@ export default function TournamentMap({ tournaments, center }: Props) {
     )
     mapRef.current = map
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-      subdomains: 'abcd',
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 19,
     }).addTo(map)
 
@@ -82,13 +85,13 @@ export default function TournamentMap({ tournaments, center }: Props) {
         .bindPopup(
           `<div style="min-width:170px;max-width:220px">
             <a
-              href="https://start.gg/${t.slug}"
+              href="${escapeHtml(t.url)}"
               target="_blank"
               rel="noopener noreferrer"
               style="font-weight:600;font-size:13px;color:#208e2c;text-decoration:none;display:block;margin-bottom:5px;line-height:1.4"
-            >${t.name}</a>
-            ${loc ? `<div style="font-size:12px;color:#6b7280;margin-bottom:3px">${loc}</div>` : ''}
-            <div style="font-size:12px;color:#6b7280;margin-bottom:3px">${formatDate(t.startAt)}</div>
+            >${escapeHtml(t.name)}</a>
+            ${loc ? `<div style="font-size:12px;color:#6b7280;margin-bottom:3px">${escapeHtml(loc)}</div>` : ''}
+            <div style="font-size:12px;color:#6b7280;margin-bottom:3px">${formatDate(t.startAt)} · ${t.source}</div>
             ${t.numAttendees ? `<div style="font-size:12px;color:#208e2c">${t.numAttendees} entrants</div>` : ''}
           </div>`,
         )

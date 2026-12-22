@@ -1,15 +1,18 @@
 export interface Tournament {
   id: string
   name: string
-  slug: string
+  source: 'start.gg' | 'parry.gg'
+  url: string
   city: string | null
   addrState: string | null
   lat: number | null
   lng: number | null
   startAt: number
   numAttendees: number | null
-  images: Array<{ url: string; type: string; ratio: number }>
+  images: Array<{ url: string; type: string; ratio: number | null }>
 }
+
+type StartggNode = Omit<Tournament, 'source' | 'url'> & { slug: string }
 
 const TOURNAMENTS_QUERY = `
   query TournamentsByLocation(
@@ -81,7 +84,12 @@ export async function fetchTournaments(
     throw new Error(msg)
   }
 
-  return data.data?.tournaments?.nodes ?? []
+  const nodes: StartggNode[] = data.data?.tournaments?.nodes ?? []
+  return nodes.map(({ slug, ...t }) => ({
+    ...t,
+    source: 'start.gg',
+    url: `https://start.gg/${slug}`,
+  }))
 }
 
 export async function geocode(location: string): Promise<{ lat: number; lng: number }> {
