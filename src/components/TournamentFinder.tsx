@@ -19,7 +19,12 @@ function Spinner() {
   )
 }
 
-async function searchTournaments(): Promise<Tournament[]> {
+interface SearchResult {
+  tournaments: Tournament[]
+  failedSources: string[]
+}
+
+async function searchTournaments(): Promise<SearchResult> {
   const res = await fetch('/api/tournaments', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -27,17 +32,21 @@ async function searchTournaments(): Promise<Tournament[]> {
   })
   const data = await res.json()
   if (!res.ok) throw new Error(data.error ?? 'Search failed')
-  return data.tournaments
+  return data
 }
 
 export default function TournamentFinder() {
   const [tournaments, setTournaments] = useState<Tournament[]>([])
+  const [failedSources, setFailedSources] = useState<string[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     searchTournaments()
-      .then(setTournaments)
+      .then((result) => {
+        setTournaments(result.tournaments)
+        setFailedSources(result.failedSources)
+      })
       .catch((e) => setError(e instanceof Error ? e.message : 'Search failed'))
       .finally(() => setLoading(false))
   }, [])
@@ -79,6 +88,12 @@ export default function TournamentFinder() {
               ? 'No tournaments found'
               : `${tournaments.length} tournament${tournaments.length !== 1 ? 's' : ''} found`}
           </p>
+
+          {failedSources.length > 0 && (
+            <p className="text-sm mb-5" style={{ color: '#fbbf24' }}>
+              Couldn&apos;t reach {failedSources.join(', ')}, so some events may be missing.
+            </p>
+          )}
 
           {tournaments.length === 0 && (
             <div className="text-center py-20">
