@@ -117,6 +117,7 @@ export async function geocode(location: string): Promise<{ lat: number; lng: num
 
 export function formatDate(timestamp: number): string {
   return new Date(timestamp * 1000).toLocaleDateString('en-US', {
+    weekday: 'short',
     month: 'short',
     day: 'numeric',
     year: 'numeric',

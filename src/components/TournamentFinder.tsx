@@ -107,7 +107,7 @@ export default function TournamentFinder() {
           {tournaments.length > 0 && (
             <div className="flex flex-col lg:flex-row gap-6 items-start">
               <div
-                className="w-full lg:w-1/2 lg:sticky lg:top-6 h-[400px] lg:h-[600px] rounded-xl overflow-hidden shrink-0"
+                className="w-full lg:w-1/2 lg:sticky lg:top-20 isolate h-[300px] sm:h-[400px] lg:h-[600px] rounded-xl overflow-hidden shrink-0"
                 style={{ border: '1px solid var(--border)' }}
               >
                 <TournamentMap tournaments={tournaments} center={ORLANDO} />

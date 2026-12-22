@@ -1,21 +1,19 @@
 import Image from 'next/image'
 import { urlFor } from '@/sanity/image'
 import type { SeriesMedia, TournamentSeries } from '@/sanity/queries'
+import { getStartSeconds, getYouTubeId, youTubeThumb } from '@/lib/video'
 import VibesGallery, { type VibesItem } from './VibesGallery'
 
 function getEmbedSrc(rawUrl: string): string | null {
+  const youTubeId = getYouTubeId(rawUrl)
+  if (youTubeId) {
+    const start = getStartSeconds(rawUrl)
+    return `https://www.youtube.com/embed/${youTubeId}?autoplay=1${start ? `&start=${start}` : ''}`
+  }
   try {
     const url = new URL(rawUrl)
     const host = url.hostname.replace(/^www\./, '')
 
-    if (host === 'youtube.com' || host === 'm.youtube.com') {
-      const id = url.searchParams.get('v')
-      if (id) return `https://www.youtube.com/embed/${id}`
-    }
-    if (host === 'youtu.be') {
-      const id = url.pathname.slice(1)
-      if (id) return `https://www.youtube.com/embed/${id}`
-    }
     if (host === 'vimeo.com') {
       const id = url.pathname.split('/').filter(Boolean)[0]
       if (id) return `https://player.vimeo.com/video/${id}`
@@ -24,9 +22,7 @@ function getEmbedSrc(rawUrl: string): string | null {
       const parts = url.pathname.split('/').filter(Boolean)
       const videoIdx = parts.indexOf('videos')
       if (videoIdx >= 0 && parts[videoIdx + 1]) {
-        return `https://player.twitch.tv/?video=${parts[videoIdx + 1]}&parent=${
-          process.env.NEXT_PUBLIC_SITE_HOST ?? 'localhost'
-        }`
+        return `https://player.twitch.tv/?video=${parts[videoIdx + 1]}`
       }
     }
   } catch {
@@ -47,11 +43,13 @@ function normalizeMedia(m: SeriesMedia): VibesItem {
     }
   }
   if (m._type === 'videoEmbed') {
+    const youTubeId = getYouTubeId(m.url)
     return {
       key: m._key,
       kind: 'embed',
       src: getEmbedSrc(m.url),
       href: m.url,
+      thumb: youTubeId ? youTubeThumb(youTubeId) : null,
       caption: m.caption,
     }
   }
@@ -63,10 +61,16 @@ function normalizeMedia(m: SeriesMedia): VibesItem {
   }
 }
 
-export default function SeriesCard({ series }: { series: TournamentSeries }) {
+export default function SeriesCard({
+  series,
+  priority = false,
+}: {
+  series: TournamentSeries
+  priority?: boolean
+}) {
   const items = (series.media ?? []).map(normalizeMedia)
   const cover = series.coverImage?.asset
-    ? urlFor(series.coverImage).width(1600).height(900).fit('crop').url()
+    ? urlFor(series.coverImage).width(1600).height(800).fit('crop').url()
     : null
 
   return (
@@ -79,11 +83,12 @@ export default function SeriesCard({ series }: { series: TournamentSeries }) {
       }}
     >
       {cover && (
-        <div className="relative w-full aspect-[16/7]">
+        <div className="relative w-full aspect-[2/1]">
           <Image
             src={cover}
             alt={series.coverImage?.alt || series.name}
             fill
+            priority={priority}
             sizes="(max-width: 1200px) 100vw, 1200px"
             className="object-cover"
           />
@@ -103,7 +108,7 @@ export default function SeriesCard({ series }: { series: TournamentSeries }) {
               className="text-xs px-2 py-0.5 rounded-full"
               style={{
                 background: 'rgba(32,142,44,0.15)',
-                color: 'var(--accent)',
+                color: 'var(--accent-hover)',
                 border: '1px solid rgba(32,142,44,0.35)',
               }}
             >
@@ -129,7 +134,7 @@ export default function SeriesCard({ series }: { series: TournamentSeries }) {
             target="_blank"
             rel="noopener noreferrer"
             className="inline-block text-xs font-medium mb-4 underline"
-            style={{ color: 'var(--accent)' }}
+            style={{ color: 'var(--accent-hover)' }}
           >
             Visit page →
           </a>

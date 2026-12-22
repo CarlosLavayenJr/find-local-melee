@@ -2,7 +2,10 @@
 
 import { useEffect, useState } from 'react'
 
-const CHANNELS = ['spiralmedia', 'polaritygg']
+const CHANNELS = [
+  { id: 'spiralmedia', name: 'SpiralMedia' },
+  { id: 'polaritygg', name: 'PolarityGG' },
+]
 
 export default function StreamsSection() {
   const [hostname, setHostname] = useState('')
@@ -21,7 +24,7 @@ export default function StreamsSection() {
           Streams
         </h2>
         <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-          Live and recent broadcasts
+          Catch CFL brackets live on Twitch
         </p>
       </div>
 
@@ -29,7 +32,7 @@ export default function StreamsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {CHANNELS.map((channel) => (
             <div
-              key={channel}
+              key={channel.id}
               className="rounded-xl overflow-hidden"
               style={{
                 background: 'var(--bg-card)',
@@ -39,23 +42,25 @@ export default function StreamsSection() {
             >
               <div className="aspect-video">
                 <iframe
-                  src={`https://player.twitch.tv/?channel=${channel}&parent=${hostname}&autoplay=false`}
+                  src={`https://player.twitch.tv/?channel=${channel.id}&parent=${hostname}&autoplay=false`}
                   width="100%"
                   height="100%"
+                  title={`${channel.name} on Twitch`}
+                  loading="lazy"
                   allowFullScreen
                 />
               </div>
               <div className="px-4 py-3" style={{ borderTop: '1px solid var(--border)' }}>
                 <a
-                  href={`https://twitch.tv/${channel}`}
+                  href={`https://twitch.tv/${channel.id}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm font-medium transition-colors"
                   style={{ color: 'var(--text-secondary)' }}
-                  onMouseEnter={e => (e.currentTarget.style.color = 'var(--accent)')}
+                  onMouseEnter={e => (e.currentTarget.style.color = 'var(--accent-hover)')}
                   onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-secondary)')}
                 >
-                  {channel}
+                  {channel.name} on Twitch ↗
                 </a>
               </div>
             </div>

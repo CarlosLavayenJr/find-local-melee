@@ -32,7 +32,10 @@ export default function TournamentMap({ tournaments, center }: Props) {
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return
 
-    const map = L.map(containerRef.current, { zoomControl: true }).setView(
+    const map = L.map(containerRef.current, {
+      scrollWheelZoom: false,
+      dragging: !L.Browser.mobile,
+    }).setView(
       [center.lat, center.lng],
       10,
     )

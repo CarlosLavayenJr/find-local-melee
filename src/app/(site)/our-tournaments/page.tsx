@@ -48,19 +48,12 @@ export default async function OurTournamentsPage() {
             color: 'var(--text-muted)',
           }}
         >
-          <p className="text-sm mb-2">No tournament posts yet.</p>
-          <p className="text-xs">
-            Add one in the{' '}
-            <a href="/studio" className="underline" style={{ color: 'var(--accent)' }}>
-              CMS
-            </a>
-            .
-          </p>
+          <p className="text-sm">No tournament posts yet — check back soon.</p>
         </div>
       ) : (
         <div className="flex flex-col gap-8">
-          {series.map((s) => (
-            <SeriesCard key={s._id} series={s} />
+          {series.map((s, i) => (
+            <SeriesCard key={s._id} series={s} priority={i === 0} />
           ))}
         </div>
       )}

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import EraSpotlight from '@/components/EraSpotlight'
+import { youTubeThumb } from '@/lib/video'
 
 export const metadata: Metadata = {
   title: 'History — CFL Melee',
@@ -234,7 +235,7 @@ function VideoCard({ video }: { video: EraVideo }) {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={`https://i.ytimg.com/vi/${video.id}/mqdefault.jpg`}
+          src={youTubeThumb(video.id)}
           alt={video.label}
           loading="lazy"
           className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105"
