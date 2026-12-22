@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { prHistory } from '@/data/prHistory'
 import { worldRanks } from '@/data/worldRanks'
 import { photoFor, canonicalName, type PlayerPhoto } from '@/data/playerPhotos'
@@ -101,11 +102,12 @@ export default function EraSpotlight({
             style={{ border: '1px solid var(--border)' }}
           >
             <div className="relative" style={{ aspectRatio: '4 / 5' }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src={s.photo.src}
                 alt={s.name}
-                className="absolute inset-0 w-full h-full object-cover"
+                fill
+                sizes="(max-width: 640px) 50vw, 270px"
+                className="object-cover"
                 style={{ objectPosition: s.photo.pos ?? 'center' }}
               />
               {s.bestWorld && (

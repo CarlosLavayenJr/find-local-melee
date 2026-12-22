@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import Image from 'next/image'
 import { prHistory, type PREdition, type PRPlayer } from '@/data/prHistory'
 import { worldRanks } from '@/data/worldRanks'
 import { photoFor } from '@/data/playerPhotos'
@@ -138,11 +139,12 @@ function PlayerTile({ player, year }: { player: PRPlayer; year: string }) {
     >
       <div className="relative" style={{ aspectRatio: '4 / 5' }}>
         {photo ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={photo.src}
             alt={player.name}
-            className="absolute inset-0 w-full h-full object-cover"
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 220px"
+            className="object-cover"
             style={{ objectPosition: photo.pos ?? 'center' }}
           />
         ) : (
@@ -218,26 +220,28 @@ function EditionMediaBanner({ edition }: { edition: string }) {
     ? `https://www.youtube.com/watch?v=${media.id}`
     : media.src
   const src = isVideo
-    ? `https://i.ytimg.com/vi/${media.id}/mqdefault.jpg`
+    ? `https://i.ytimg.com/vi/${media.id}/maxresdefault.jpg`
     : media.src
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block relative mx-4 mt-4 rounded-xl overflow-hidden"
+      className="group block relative w-[calc(100%-2rem)] max-w-[760px] mx-auto mt-4 aspect-video rounded-xl overflow-hidden"
       style={{ border: '1px solid var(--border)' }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src={src}
+        priority={!isVideo}
+        unoptimized={isVideo}
+        fill
+        sizes="(max-width: 792px) 100vw, 760px"
         alt={
           isVideo
             ? `${edition} PR reveal video`
             : `Official ${edition} PR graphic`
         }
-        className="w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
-        style={{ maxHeight: 280, objectPosition: 'center 30%' }}
+        className="object-cover transition-transform duration-200 group-hover:scale-[1.02]"
       />
       {isVideo && (
         <span className="absolute inset-0 flex items-center justify-center">
@@ -322,7 +326,7 @@ export default function PowerRankings() {
   return (
     <div>
       <div
-        className="flex gap-2 mb-2 overflow-x-auto pb-2 -mx-1 px-1"
+        className="no-scrollbar flex gap-2 mb-2 overflow-x-auto pb-2 -mx-1 px-1"
         role="tablist"
         aria-label="Select year"
       >

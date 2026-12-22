@@ -19,12 +19,12 @@ export default function TournamentCard({ tournament }: Props) {
         border: '1px solid var(--border)',
         boxShadow: '0 4px 20px rgba(0,0,0,0.5)',
       }}
-      onMouseEnter={e => (e.currentTarget.style.borderColor = '#00E56A')}
+      onMouseEnter={e => (e.currentTarget.style.borderColor = 'var(--accent-hover)')}
       onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--border)')}
     >
       {banner ? (
         <div className="w-full h-28 overflow-hidden shrink-0" style={{ background: '#0F0F0F' }}>
-          <img src={banner} alt={tournament.name} className="w-full h-full object-cover" />
+          <img src={banner} alt="" className="w-full h-full object-cover" />
         </div>
       ) : (
         <div className="w-full h-28 shrink-0 flex items-center justify-center" style={{ background: '#0F0F0F' }}>
@@ -32,7 +32,7 @@ export default function TournamentCard({ tournament }: Props) {
         </div>
       )}
       <div className="p-4 flex flex-col gap-1 flex-1">
-        <h3 className="font-semibold text-sm leading-snug line-clamp-2" style={{ color: 'var(--text-primary)' }}>
+        <h3 title={tournament.name} className="font-semibold text-sm leading-snug line-clamp-2" style={{ color: 'var(--text-primary)' }}>
           {tournament.name}
         </h3>
         {location && (
@@ -40,7 +40,7 @@ export default function TournamentCard({ tournament }: Props) {
         )}
         <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{formatDate(tournament.startAt)} · {tournament.source}</p>
         {tournament.numAttendees != null && tournament.numAttendees > 0 && (
-          <p className="text-xs font-semibold mt-auto pt-1" style={{ color: 'var(--accent)' }}>
+          <p className="text-xs font-semibold mt-auto pt-1" style={{ color: 'var(--accent-hover)' }}>
             {tournament.numAttendees} entrant{tournament.numAttendees !== 1 ? 's' : ''}
           </p>
         )}

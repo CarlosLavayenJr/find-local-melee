@@ -8,12 +8,12 @@ export default function Footer() {
           CFL Melee
         </p>
 
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
           <a
             href="https://www.facebook.com/groups/cflmelee/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm transition-colors"
+            className="flex items-center gap-2 text-sm whitespace-nowrap transition-colors"
             style={{ color: 'var(--text-secondary)' }}
             onMouseEnter={e => (e.currentTarget.style.color = 'var(--text-primary)')}
             onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-secondary)')}
@@ -28,7 +28,7 @@ export default function Footer() {
             href="https://discord.gg/dG7WgNnVXj"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm transition-colors"
+            className="flex items-center gap-2 text-sm whitespace-nowrap transition-colors"
             style={{ color: 'var(--text-secondary)' }}
             onMouseEnter={e => (e.currentTarget.style.color = 'var(--text-primary)')}
             onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-secondary)')}
@@ -43,7 +43,7 @@ export default function Footer() {
             href="https://discord.gg/f48KrpWmky"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm transition-colors"
+            className="flex items-center gap-2 text-sm whitespace-nowrap transition-colors"
             style={{ color: 'var(--text-secondary)' }}
             onMouseEnter={e => (e.currentTarget.style.color = 'var(--text-primary)')}
             onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-secondary)')}

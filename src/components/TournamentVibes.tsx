@@ -25,24 +25,12 @@ export default async function TournamentVibes() {
     <section className="max-w-[1200px] mx-auto px-6 pb-16">
       <div className="mb-6 flex items-end justify-between gap-4 flex-wrap">
         <div>
-          <Link
-            href="/our-tournaments"
-            className="group inline-flex items-baseline gap-2"
+          <h2
+            className="text-2xl font-bold mb-1"
+            style={{ letterSpacing: '-0.02em', color: 'var(--text-primary)' }}
           >
-            <h2
-              className="text-2xl font-bold mb-1 transition-colors"
-              style={{ letterSpacing: '-0.02em', color: 'var(--text-primary)' }}
-            >
-              A Look at our Tournaments
-            </h2>
-            <span
-              className="text-lg transition-transform group-hover:translate-x-0.5"
-              style={{ color: 'var(--accent)' }}
-              aria-hidden
-            >
-              →
-            </span>
-          </Link>
+            A Look at our Tournaments
+          </h2>
           <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
             Latest from our recurring events — Central Florida
           </p>
@@ -50,7 +38,7 @@ export default async function TournamentVibes() {
         <Link
           href="/our-tournaments"
           className="text-sm font-medium underline"
-          style={{ color: 'var(--accent)' }}
+          style={{ color: 'var(--accent-hover)' }}
         >
           View all →
         </Link>
@@ -67,14 +55,7 @@ export default async function TournamentVibes() {
             color: 'var(--text-muted)',
           }}
         >
-          <p className="text-sm mb-2">No tournament posts yet.</p>
-          <p className="text-xs">
-            Add one in the{' '}
-            <a href="/studio" className="underline" style={{ color: 'var(--accent)' }}>
-              CMS
-            </a>
-            .
-          </p>
+          <p className="text-sm">No tournament posts yet — check back soon.</p>
         </div>
       )}
     </section>

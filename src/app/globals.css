@@ -9,6 +9,18 @@
   --accent-hover: #27a835;
   --text-primary: #FFFFFF;
   --text-secondary: #B3B3B3;
-  --text-muted: #7A7A7A;
-  --border: #222222;
+  --text-muted: #919191;
+  --border: #353841;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
